@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      main {
+        height: 100vh;
+        background-color: bisque;
+        background-image: url(calculator\ wallpaper.jpg);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mainMajor {
+        width: 30%;
+        height: 60vh;
+        background-color: rgba(240, 248, 255, 0.297);
+        display: flex;
+        flex-direction: column;
+        /* align-items: center; */
+        justify-content: center;
+        border-radius: 20px;
+      }
+      .mainMajorTop {
+        height: 10vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* background-color: aqua; */
+        gap: 10px;
+
+        input {
+          padding: 10px;
+          height: 30px;
+          border: none;
+
+          background-color: rgba(255, 255, 255, 0.409);
+          /* border: 1px solid rgba(240, 248, 255, 0.548); */
+        }
+      }
+
+      .mainMajorbottom {
+        height: 40vh;
+        /* background-color: aliceblue; */
+        gap: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mainMajorbottom div:nth-child(1) {
+        width: 15%;
+        height: 35vh;
+        /* background-color: black; */
+        /* flex-wrap: wrap; */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+
+        button {
+          width: 80%;
+          height: 8vh;
+          background-color: rgba(240, 248, 255, 0.422);
+          border: none;
+        }
+      }
+
+      .mainMajorbottom div:nth-child(2) {
+        width: 70%;
+        height: 35vh;
+        background-color: rgba(255, 255, 255, 0.409);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 60px;
+        font-weight: 600;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      #reset {
+        width: 50px;
+        height: 40px;
+        margin-left: 25px;
+        border-radius: 20px;
+        align-self: first baseline;
+        background-image: url(reset\ icon.png);
+        background-position: center;
+        background-size: cover;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mainMajor">
+        <!-- <p id="showText"></p> -->
+        <div class="mainMajorTop">
+          <input type="text" id="myInput1" placeholder="Enter number" />
+          <input type="text" id="myInput2" placeholder="Enter number" />
+        </div>
+
+        <div class="mainMajorbottom">
+          <div>
+            <button onclick="addition()">+</button>
+            <button onclick="multiply()">x</button>
+            <button onclick="division()">/</button>
+            <button onclick="substraction()">-</button>
+          </div>
+          <div id="showAnswer"></div>
+        </div>
+
+        <button id="reset" onclick="resett()"></button>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  let myInput1 = document.getElementById("myInput1");
+  let myInput2 = document.getElementById("myInput2");
+  let showText = document.getElementById("showText");
+  let showAnswer = document.getElementById("showAnswer");
+  let reset = document.getElementById("reset");
+  reset = 0;
+
+  function addition(params) {
+    showAnswer.innerHTML = Number(myInput1.value) + Number(myInput2.value);
+  }
+  function multiply(params) {
+    showAnswer.innerHTML = Number(myInput1.value) * Number(myInput2.value);
+  }
+  function division(params) {
+    showAnswer.innerHTML = Number(myInput1.value) / Number(myInput2.value);
+  }
+  function substraction(params) {
+    showAnswer.innerHTML = Number(myInput1.value) - Number(myInput2.value);
+  }
+  function resett(params) {
+    myInput1.value = null;
+    myInput2.value = null;
+    showAnswer.innerHTML = null;
+  }
+
+  console.log(" showText.textContent = myInput1.value");
+</script>
